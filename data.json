@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Divyansh Chauhan",
+    "course": "DevOps",
+    "topic": "Flask & MongoDB Atlas"
+  },
+  {
+    "id": 2,
+    "name": "Aman Verma",
+    "course": "DevOps",
+    "topic": "Linux Basics"
+  },
+  {
+    "id": 3,
+    "name": "Priya Sharma",
+    "course": "DevOps",
+    "topic": "Python & Bash"
+  }
+]

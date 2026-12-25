@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Data - Flask & MongoDB Atlas</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 28px 32px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      width: 100%;
+      max-width: 440px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: #0f4c81;
+    }
+    p.subtitle {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: #64748b;
+    }
+    .error-box {
+      background: #fee2e2;
+      border: 1px solid #ef4444;
+      color: #991b1b;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      margin-bottom: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    button {
+      width: 100%;
+      padding: 11px;
+      background: #0f4c81;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0c3d68;
+    }
+    .api-link {
+      display: block;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #0f4c81;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Flask &amp; MongoDB Atlas Form</h1>
+    <p class="subtitle">Submit your details to store them in MongoDB Atlas.</p>
+
+    {% if error %}
+      <div class="error-box">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" value="{{ form_data.name }}" placeholder="Enter your name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" value="{{ form_data.email }}" placeholder="Enter your email" required />
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="3" placeholder="Write a message" required>{{ form_data.message }}</textarea>
+
+      <button type="submit">Submit Data</button>
+    </form>
+
+    <a class="api-link" href="/api">View JSON API (/api)</a>
+  </div>
+</body>
+</html>
